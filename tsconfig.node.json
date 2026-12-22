@@ -1,0 +1,49 @@
+// =====================================================================
+// tsconfig.node.json（Node.js で動くファイル = vite.config.ts 用の設定）
+// ---------------------------------------------------------------------
+// vite.config.ts は、ブラウザではなく Node.js 上で Vite が読み込んで実行する
+// 「開発ツールの設定ファイル」。動く場所がアプリ本体（src/）と違うので、
+// tsconfig.app.json とは別の設定で型チェックする。
+// tsconfig.json の "references" から読み込まれる。
+//
+// tsconfig.app.json との主な違い：
+//   - "lib" に "DOM" が無い  → document や window を書くと型エラーになる
+//   - "types" が ["node"]    → process や path などの Node.js の機能が使える
+//   - "module" が "nodenext" → import の解決を Node.js のルールで行う
+//   - "jsx" が無い           → 設定ファイルに JSX は書かないため
+//
+// 受講者がこのファイルを触ることはほぼ無い。
+// 「vite.config.ts も型チェックされている」ことだけ知っていれば十分。
+// =====================================================================
+{
+  "compilerOptions": {
+    // 型チェック結果のキャッシュ。app 側と名前を分けて衝突しないようにしている
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    // "DOM" を入れない。Node.js にはブラウザの機能が無いため
+    "lib": ["ES2023"],
+    // Node.js の型（@types/node）を読み込む。
+    // TypeScript 6.0 以降は "types" を書かないと何も読み込まれないので、明示が必要
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode
+       （テンプレートの見出しのまま。実際は下の "module": "nodenext" のとおり
+         Node.js のルールで import を解決する設定になっている） */
+    // import の解決を Node.js（ESM）のルールに合わせる
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    // 型チェックだけ行う。vite.config.ts は Vite が直接読み込むので出力不要
+    "noEmit": true,
+
+    /* Linting（tsconfig.app.json と同じチェック） */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  // この設定でチェックする範囲 = vite.config.ts だけ
+  "include": ["vite.config.ts"]
+}

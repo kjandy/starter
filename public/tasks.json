@@ -1,0 +1,5 @@
+[
+  { "id": 101, "title": "JSON から読み込んだタスク", "status": "todo", "priority": "high" },
+  { "id": 102, "title": "型ガードで形をチェックする", "status": "doing", "priority": "medium", "memo": "isTask 関数を読む" },
+  { "id": 103, "title": "形が正しくないデータ（表示されない）", "status": "finished", "priority": "low" }
+]

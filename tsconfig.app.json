@@ -1,0 +1,63 @@
+// =====================================================================
+// tsconfig.app.json（アプリ本体 = src/ 用の設定）
+// ---------------------------------------------------------------------
+// ブラウザで動く React のコード（src/ 配下）を型チェックするための設定。
+// tsconfig.json の "references" から読み込まれる。
+//
+// ポイント：TypeScript（tsc）は「型チェックだけ」を担当する。
+//   JavaScript への変換とファイルの書き出しは Vite が行うので、
+//   ここでは "noEmit": true にして tsc には何も出力させない。
+//   （npm run build = `tsc -b`（型チェック）→ `vite build`（変換・出力））
+// =====================================================================
+{
+  "compilerOptions": {
+    // 型チェック結果のキャッシュの置き場所。2回目以降の `tsc -b` が速くなる。
+    // node_modules/.tmp に置くのは、プロジェクト直下を散らかさないため。
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    // どのバージョンの JavaScript の書き方まで許すか
+    "target": "es2023",
+    // 使える組み込みの型。"DOM" があるので document や window が使える
+    // （tsconfig.node.json には "DOM" が無い点と見比べてほしい）
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    // Vite 独自の型を読み込む。import.meta.env や、
+    // `import logo from "./logo.svg"` のような画像の import が型エラーにならなくなる
+    "types": ["vite/client"],
+    // .css など .ts 以外のファイルを import できるようにする
+    "allowArbitraryExtensions": true,
+    // node_modules 内の型定義ファイル（.d.ts）のチェックを省略して速くする
+    "skipLibCheck": true,
+
+    /* Bundler mode（Vite のようなバンドラーを使う前提の設定） */
+    // import の解決ルールをバンドラーに合わせる（拡張子を省略できる など）
+    "moduleResolution": "bundler",
+    // `import { x } from "./a.ts"` のように .ts 拡張子付きで書けるようにする
+    // （noEmit のときだけ使えるオプション）
+    "allowImportingTsExtensions": true,
+    // 型だけの import には `import type` を書くよう求める。
+    // 変換ツールが「消してよい import」を迷わず判断できるようにするため
+    "verbatimModuleSyntax": true,
+    // すべてのファイルを独立したモジュールとして扱う
+    // （別ファイルの同名変数がぶつからない）
+    "moduleDetection": "force",
+    // 型チェックだけ行い、JS ファイルは出力しない（出力は Vite の担当）
+    "noEmit": true,
+    // JSX（<div>...</div>）を React 17 以降の方式で扱う
+    "jsx": "react-jsx",
+
+    /* Linting（コードの書き方のチェック） */
+    // 使っていない変数があるとエラー
+    "noUnusedLocals": true,
+    // 使っていない引数があるとエラー
+    "noUnusedParameters": true,
+    // enum や namespace など「型を消すだけでは JS にならない構文」を禁止する。
+    // 型を取り除くだけで動く書き方に揃えておくと、Node.js でも直接実行できる
+    "erasableSyntaxOnly": true,
+    // switch で break を書き忘れて次の case に流れ込むとエラー
+    "noFallthroughCasesInSwitch": true
+
+    // 補足："strict" はここに書いていないが、TypeScript 6.0 以降は既定で有効。
+  },
+  // この設定でチェックする範囲 = src/ フォルダの中だけ
+  "include": ["src"]
+}

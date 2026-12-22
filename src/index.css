@@ -1,0 +1,195 @@
+/* タスクボードの見た目（この講座では CSS は書き換えなくてOK） */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3178c6; /* TypeScript のブランドカラーに近い青 */
+  --high: #dc2626;
+  --medium: #d97706;
+  --low: #059669;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.lead {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field:first-child {
+  flex: 1 1 240px;
+}
+.field-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+input,
+select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.add-button,
+.load-button {
+  padding: 8px 16px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.filter-button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+}
+.filter-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.task--done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+.task-title {
+  margin: 0;
+}
+.task-memo {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-button {
+  min-width: 64px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12px;
+}
+.task--doing .status-button {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.task--done .status-button {
+  background: var(--muted);
+  border-color: var(--muted);
+  color: #fff;
+}
+
+.priority {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.priority--high {
+  color: var(--high);
+}
+.priority--medium {
+  color: var(--medium);
+}
+.priority--low {
+  color: var(--low);
+}
+
+.delete-button {
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.delete-button:hover {
+  color: var(--high);
+}
+
+.empty,
+.message {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}

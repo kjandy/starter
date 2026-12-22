@@ -1,0 +1,19 @@
+// =====================================================================
+// .oxlintrc.json（リンター oxlint の設定。`npm run lint` で使われる）
+// ---------------------------------------------------------------------
+// リンター = 型とは別に「バグになりやすい書き方」を見つけて警告する道具。
+// TypeScript（tsc）は型の間違いを、oxlint は書き方の間違いを見る、という分担。
+// =====================================================================
+{
+  // エディタでこのファイルを書くときに補完を効かせるための指定
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // 有効にするチェックの種類（React 用 / TypeScript 用 / oxlint 独自）
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    // useState などのフックを if の中やループの中で呼ぶとエラー
+    "react/rules-of-hooks": "error",
+    // コンポーネント以外のものを一緒に export すると警告。
+    // 保存時の画面の即時反映（HMR）が正しく働かなくなるため。定数の export は許可
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
